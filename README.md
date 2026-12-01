@@ -2,6 +2,10 @@
 
 "Door Calendar"
 
+Door Calendar is a 24 door grid which will be updated on day 24 so that all doors open up to the corresponding days project
+
+Time spent: 2 hours
+
 ## Screenshots
 
 <img width="301.5" height="655.5" alt="image" src="https://github.com/user-attachments/assets/90c4f046-1f5a-456a-be78-d94a7e850d46" />
@@ -24,3 +28,9 @@
 ## Evaluation
 
 If more time was available, this calendar could become a lot more interactive, however, with the limited time taken to develop this app, I am happy with the final product.
+When I started this project, I couldn't picture a clear end goal. Initially, I was unhappy with what I had made. The doors started out as squares with a randomly generated colour and a number 1 - 24.
+However, then I started making small improvements one by one.
+I changed the squares to rectangles, decreased the opacity of all unselected doors, increased the size of the selected door, designed a door image for the background, etc
+These tiny improvements didn't change any of the app's functionality, but they dramatically improved the quality of the UI.
+This reinforces the importance of decomposition when dealing with large tasks.
+In the future, I will adopt this technique more
