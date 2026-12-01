@@ -23,6 +23,8 @@ type ButtonProps = Omit<PressableProps, 'style' | 'children'> & {
   loading?: boolean;
   /** Layout tweaks only (margins etc.), not colours */
   style?: StyleProp<ViewStyle>;
+  backgroundColor?: ColorName;
+  borderColor?: ColorName;
 };
 
 // ── Each variant picks token NAMES. useTheme() turns them into colours. ──
@@ -51,6 +53,8 @@ export function Button({
   loading = false,
   disabled = false,
   style,
+  backgroundColor,
+  borderColor,
   ...rest
 }: ButtonProps) {
   const { colors } = useTheme();
@@ -68,7 +72,7 @@ export function Button({
       style={({ pressed }) => [
         styles.base,
         sizeStyles[size].container,
-        { backgroundColor: fill(palette.background), borderColor: fill(palette.border) },
+        { backgroundColor: backgroundColor ? colors[backgroundColor] : fill(palette.background), borderColor: borderColor ? colors[borderColor] : fill(palette.border) },
         fullWidth && styles.fullWidth,
         pressed && styles.pressed,
         isDisabled && styles.disabled,

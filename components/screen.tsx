@@ -1,25 +1,30 @@
 import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, RefreshControl, ScrollView, View } from 'react-native';
-import { type Edge, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { type Edge, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Snowflake } from './snowflake';
 
 import { useTheme } from '@/theme';
+import { Snowfall } from './snowfall';
 
 type BaseProps = {
   children: ReactNode;
   padded?: boolean;
   edges?: Edge[];
+  snow?: boolean;
 };
 
 type ScrollableProps = BaseProps & {
   scrollable?: true;
   onRefresh?: () => void;
   refreshing?: boolean;
+  footer?: ReactNode;
 };
 
 type FixedProps = BaseProps & {
   scrollable: false;
   onRefresh?: never;
   refreshing?: never;
+  footer?: never;
 };
 
 export type ScreenProps = ScrollableProps | FixedProps;
@@ -31,6 +36,8 @@ export function Screen({
   edges = ['bottom'],
   onRefresh,
   refreshing = false,
+  footer,
+  snow = false,
 }: ScreenProps) {
   const insets = useSafeAreaInsets();
   const { colors, spacing } = useTheme();
@@ -42,7 +49,8 @@ export function Screen({
   };
 
   return (
-    <View
+    <SafeAreaView
+    edges={['top']}
       style={{
         flex: 1,
         backgroundColor: colors.background,
@@ -75,6 +83,9 @@ export function Screen({
           <View style={[{ flex: 1, gap: spacing.lg }, padded && padding]}>{children}</View>
         )}
       </KeyboardAvoidingView>
-    </View>
+      {footer && <View style={{ padding: spacing.lg, marginBottom: insets.bottom }}>{footer}</View>}
+      {snow && <Snowfall count={30} image={require('@/assets/images/snow.png')} />}
+      {snow && <Snowfall count={50} image={require('@/assets/images/snowflake.png')} />}
+    </SafeAreaView>
   );
 }

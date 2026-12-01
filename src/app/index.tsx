@@ -1,27 +1,54 @@
-import { StyleSheet } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/app_text';
 
-import { Button } from '@/components/button';
 import { Screen } from '@/components/screen';
-import { TextField } from '@/components/text_field';
 import { useTheme } from '@/theme';
 import { useState } from 'react';
+import { Door } from '@/components/door';
+import { hues, Hue } from '@/theme/colors';
+import { Grid } from '@/components/grid';
+import { Button } from '@/components/button';
+import { Snowflake } from '@/components/snowflake';
 
 export default function Index() {
   
   const { colors } = useTheme();
 
-  const [value, setValue] = useState('');
+  const [activeDoor, setActiveDoor] = useState(undefined as number | undefined);
+
+  const numDoors = 24;
+
+  const doorFunctions = {
+    1: () => { Alert.alert("This is Door 1!") },
+    default: () => console.log('Door opened'),
+  }
+
+  const handleDoorPress = (doorNumber: number) => {
+    setActiveDoor((prev) => prev === doorNumber ? undefined : doorNumber);
+  }
   
+  const openDoor = (doorNumber: number) => {
+    doorFunctions[doorNumber as keyof typeof doorFunctions]?.();
+  }
+
   return (
-    <Screen> 
+    <Screen
+    footer={activeDoor && <Button backgroundColor={'text'} borderColor={'background'} title="Open Door" onPress={() => openDoor(activeDoor)} />}
+    edges={[]}
+    snow
+    > 
 
-      <AppText variant="title" color="text">Hello World</AppText>
+      <Grid>
 
-      <Button title="Click me" onPress={() => {}} variant="primary" size="medium" />
+        {Array.from({ length: numDoors }).map((_, i) => {
 
-      <TextField label={"Field"} value={value} onChangeText={setValue} />
+          return (
+            <Door key={i} number={i + 1} onPress={() => handleDoorPress(i + 1)} activeDoor={activeDoor} />
+          );
+        })}
+        
+      </Grid>
 
     </Screen>
   );
@@ -32,5 +59,5 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-  },
+  }
 });
