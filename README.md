@@ -1,56 +1,26 @@
-# Welcome to your Expo app 👋
+# React Native Christmas - Day 1
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+"Door Calendar"
 
-## Get started
+## Screenshots
 
-1. Install dependencies
+<img width="301.5" height="655.5" alt="image" src="https://github.com/user-attachments/assets/90c4f046-1f5a-456a-be78-d94a7e850d46" />
+<img width="301.5" height="655.5" alt="image" src="https://github.com/user-attachments/assets/23d36310-9000-434e-be75-7c9d2ee9402b" />
+<img width="301.5" height="655.5" alt="image" src="https://github.com/user-attachments/assets/51cff6ae-f6d9-4a13-819c-555d0a9e6dbe" />
+<img width="301.5" height="655.5" alt="image" src="https://github.com/user-attachments/assets/fa3d5d93-4ad6-431c-a26a-1f436eb19d6d" />
 
-   ```bash
-   npm install
-   ```
 
-2. Start the app
+## Potential Improvements
 
-   ```bash
-   npx expo start
-   ```
+1. Snowfall could gather on top of doors / on the bottom of the screen
 
-In the output, you'll find options to open the app in a
+2. Better animation for opening doors
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+3. Disable the opening of days which haven't passed and indicate locked doors
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+4. Different images for doors
 
-## Get a fresh project
 
-When you're ready, run:
+## Evaluation
 
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+If more time was available, this calendar could become a lot more interactive, however, with the limited time taken to develop this app, I am happy with the final product.
